@@ -14,6 +14,9 @@ through `common.public()`, which removes it.
 RaCo-LSH changes the three parts of the LSH pre-selection used by earlier work (MSMP, MSMP+), then
 classifies only the candidate pairs it keeps.
 
+<img width="265" height="119" alt="image" src="https://github.com/user-attachments/assets/73c5a51e-865a-47a4-8d8d-5abbb7a7f6e9" />
+
+
 1. **Typed, schema-agnostic tokens** (`lshdd/tokens.py`). Only the title and the attribute
    *values* are used, never the attribute keys. Each product becomes a set of tokens of five
    classes:
@@ -107,10 +110,6 @@ results/                    results/*.json, written by the experiments
 Use Python 3.10 or newer. The code was tested with Python 3.13, numpy 2.1, scikit-learn 1.7,
 matplotlib 3.10 and numba 0.62.
 
-```
-pip install numpy scikit-learn matplotlib numba
-```
-
 numba is optional. It compiles the clustering used by the MSM baselines. Without numba,
 `run_msm.py` gives the same results but is much slower.
 
@@ -157,14 +156,5 @@ Notes on these commands:
   protocols or with different numbers of bootstraps.
 - `RESULTS_DIR=<dir>` sends the results somewhere else.
 
-Approximate running times on a 12-thread laptop:
-
-| Script | Time | Notes |
-|---|---|---|
-| `run_msm.py` | 1.5–2.5 h | with 8–4 processes; the MSM grid search (7,290 settings × 9 ε for every pre-selection) dominates |
-| `run_matching.py` | ~25 min | |
-| `run_external.py` | ~20 min | |
-| `run_checks.py` | ~7 min | |
-| `run_blocking.py` | ~5 min | |
-
-The proposed method itself takes seconds per bootstrap.
+## Statement on the use of AI
+During this project the generative AI assistant Claude Opus 5.5 (Anthropic) was used as a supporting tool for the implementation of the methodology, plotting of the results and debugging.
