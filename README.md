@@ -14,8 +14,37 @@ through `common.public()`, which removes it.
 RaCo-LSH changes the three parts of the LSH pre-selection used by earlier work (MSMP, MSMP+), then
 classifies only the candidate pairs it keeps.
 
-<img width="265" height="119" alt="image" src="https://github.com/user-attachments/assets/73c5a51e-865a-47a4-8d8d-5abbb7a7f6e9" />
+## RaCo-LSH Pipeline
 
+```mermaid
+flowchart LR
+    input([Product offers]) --> clean
+
+    clean["Normalise titles<br/>and attribute<br/>values"]
+    tokens["Extract typed<br/>tokens, prefixes<br/>and quantities"]
+    minhash["Rarity weighting<br/>and weighted<br/>MinHash"]
+    lsh["Hash b bands<br/>of r rows; count<br/>collisions C"]
+    match["Extract 17 features;<br/>random forest<br/>matching"]
+
+    clean -->|Normalised descriptions| tokens
+    tokens -->|Typed token sets| minhash
+    minhash -->|m = br signature entries| lsh
+    lsh -->|Cross-shop pairs with C ≥ k| match
+
+    labels([Gold labels<br/>training only]) -.-> match
+    match --> output([Predicted duplicate pairs])
+
+    classDef stage fill:#E8EFF7,stroke:#64748B,color:#111827;
+    classDef finalstage fill:#DCFCE7,stroke:#64748B,color:#111827;
+    classDef terminal fill:#F3F4F6,stroke:#64748B,color:#111827;
+
+    class clean,tokens,minhash,lsh stage;
+    class match finalstage;
+    class input,labels,output terminal;
+```
+
+*Overview of RaCo-LSH. Candidate generation is unsupervised;
+gold labels are used only during classifier training.*
 
 1. **Typed, schema-agnostic tokens** (`lshdd/tokens.py`). Only the title and the attribute
    *values* are used, never the attribute keys. Each product becomes a set of tokens of five
