@@ -124,7 +124,7 @@ experiments/
   run_msm.py                exp. 3: MSM, MSMP and MSMP+ re-implemented end to end
   run_external.py           exp. 4: the pre-selection on Abt-Buy and Amazon-Google
   run_checks.py             leakage check, timings, second independent set of bootstraps
-  make_tables.py            prints the tables, writes paper/numbers.tex (LaTeX macros)
+  make_tables.py            prints the tables, writes paper/numbers.md
   make_figures.py           writes paper/figures/results.pdf / .png
 tests/                      unit tests (pytest)
 data/
